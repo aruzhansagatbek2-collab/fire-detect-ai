@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aruzhans Smart Fire Station</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .siren-active {
+            animation: pulse-red 1.5s infinite;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-900">
+
+    <div class="max-w-md mx-auto min-h-screen bg-white shadow-2xl overflow-hidden relative">
+        
+        <header class="p-6 border-b">
+            <h1 class="text-xl font-bold text-gray-800">SafeHome AI</h1>
+            <p class="text-sm text-gray-500">Статус: Система активна</p>
+        </header>
+
+        <main class="p-6 space-y-6">
+            <div class="grid grid-cols-2 gap-4">
+                <div class="bg-blue-50 p-4 rounded-2xl">
+                    <p class="text-xs text-blue-600 font-semibold uppercase">Температура</p>
+                    <p class="text-2xl font-bold">22°C</p>
+                </div>
+                <div class="bg-green-50 p-4 rounded-2xl">
+                    <p class="text-xs text-green-600 font-semibold uppercase">Воздух</p>
+                    <p class="text-2xl font-bold">Чисто</p>
+                </div>
+            </div>
+
+            <div id="alert-box" class="hidden border-2 border-red-500 bg-red-50 p-5 rounded-3xl space-y-4">
+                <div class="flex items-center space-x-3">
+                    <span class="text-3xl">🔥</span>
+                    <div>
+                        <h2 class="font-bold text-red-700">ТРЕВОГА: ЗАДЫМЛЕНИЕ</h2>
+                        <p class="text-xs text-red-600">Локация: Кухня | Вероятность: 94%</p>
+                    </div>
+                </div>
+                <p class="text-sm text-gray-700 font-medium italic">"ИИ Анализ: Обнаружено быстрое повышение температуры. Немедленно покиньте помещение."</p>
+                
+                <button onclick="toggleSiren()" id="siren-btn" class="w-full bg-red-600 text-white font-bold py-4 rounded-2xl shadow-lg hover:bg-red-700 transition siren-active">
+                    🚨 АКТИВИРОВАТЬ СИРЕНУ
+                </button>
+
+                <div class="grid grid-cols-1 gap-2">
+                    <a href="tel:101" class="text-center block w-full bg-white border border-red-200 text-red-600 py-3 rounded-xl text-sm font-semibold">Вызвать Пожарных (101)</a>
+                </div>
+            </div>
+
+            <button onclick="showAlert()" id="test-btn" class="w-full py-3 bg-gray-800 text-white rounded-xl text-sm font-medium">Тест системы (Демо)</button>
+        </main>
+
+        <footer class="absolute bottom-0 w-full p-6 bg-gray-50 border-t text-center text-xs text-gray-400">
+            Разработано Aruzhan Sagatbek | Project 2026
+        </footer>
+    </div>
+
+    <script>
+        function showAlert() {
+            document.getElementById('alert-box').classList.remove('hidden');
+            document.getElementById('test-btn').classList.add('hidden');
+        }
+
+        function toggleSiren() {
+            const btn = document.getElementById('siren-btn');
+            if(btn.innerText === "🚨 АКТИВИРОВАТЬ СИРЕНУ") {
+                btn.innerText = "🛑 ОСТАНОВИТЬ СИРЕНУ";
+                btn.classList.remove('bg-red-600');
+                btn.classList.add('bg-gray-900');
+            } else {
+                btn.innerText = "🚨 АКТИВИРОВАТЬ СИРЕНУ";
+                btn.classList.add('bg-red-600');
+                btn.classList.remove('bg-gray-900');
+            }
+        }
+    </script>
+</body>
+</html>
